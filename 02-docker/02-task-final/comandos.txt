@@ -1,0 +1,13 @@
+Kaue Braz da Silveira 
+Data: 26/10/2026
+
+Comandos executados, em ordem:
+1. git clone https://github.com/docker/getting-started-todo-app.git (removendo a pasta .git pra não dar conflito)
+2. docker compose up --build --detach
+3. docker compose ps
+4. docker build --tag zkaue/getting-started-todo-app .
+5. docker run --detach --name todo --publish 8080:3000 zkaue/getting-started-todo-app
+6. docker login
+7. docker push zkaue/getting-started-todo-app
+8. docker rm --force todo
+9. docker compose down --volumes
