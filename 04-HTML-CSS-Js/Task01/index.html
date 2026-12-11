@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início | Ponte Saúde</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container">
+      <nav class="menu-principal" aria-label="Menu principal">
+        <a class="logo" href="index.html">
+          <img src="img/logo.svg" width="40" height="40" alt="">
+          Ponte Saúde
+        </a>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="planos.html">Planos</a></li>
+          <li><a href="contato.html">Atendimento</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="faixa-acessibilidade">
+      <div class="container barra-acessibilidade" role="group" aria-label="Acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+        <span id="tamanho-fonte" role="status">Fonte: 100%</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container" tabindex="-1">
+    <h1>Cuidar da sua saúde pode ser simples</h1>
+    <p>Conheça a Ponte Saúde e compare opções de plano para você, sua família ou sua equipe.</p>
+    <p><a class="botao" href="planos.html">Conhecer os planos</a></p>
+
+    <figure class="banner">
+      <img id="banner-atendimento" src="img/banner-atendimento.jpg" width="1440" height="960" alt="Médica com uma prancheta no colo escuta uma paciente no consultório.">
+      <button type="button" id="btn-filtro-imagem" aria-controls="banner-atendimento" aria-pressed="false">Preto e branco</button>
+      <figcaption>Ilustração de atendimento ambulatorial</figcaption>
+    </figure>
+
+    <section>
+      <h2>O que você encontra na Ponte Saúde</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Rede de atendimento</h3>
+          <p>Clínicas, laboratórios e hospitais que variam conforme a modalidade do plano.</p>
+        </article>
+        <article class="cartao">
+          <h3>Cobertura explicada</h3>
+          <p>Informações sobre os serviços disponíveis e o tempo de espera para usá-los.</p>
+          <a href="planos.html#carencias">Ver coberturas e carências</a>
+        </article>
+        <article class="cartao">
+          <h3>Apoio ao beneficiário</h3>
+          <p>Orientação sobre o plano, a rede e os canais de atendimento.</p>
+          <a href="contato.html#canais">Consultar canais de atendimento</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Precisa de atendimento?</h2>
+      <p>Consulte os canais da operadora e as orientações para emergências.</p>
+      <a class="botao" href="contato.html#canais">Atendimento e emergência</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="ano-atual"></span> Ponte Saúde. Operadora fictícia para fins educacionais.</p>
+      <nav aria-label="Canais no rodapé">
+        <a href="contato.html#canais">Atendimento e ouvidoria</a>
+        <a href="tel:192">SAMU 192</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

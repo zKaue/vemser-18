@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotação e atendimento | Ponte Saúde</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container">
+      <nav class="menu-principal" aria-label="Menu principal">
+        <a class="logo" href="index.html">
+          <img src="img/logo.svg" width="40" height="40" alt="">
+          Ponte Saúde
+        </a>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="planos.html">Planos</a></li>
+          <li><a href="contato.html" aria-current="page">Atendimento</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="faixa-acessibilidade">
+      <div class="container barra-acessibilidade" role="group" aria-label="Acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+        <span id="tamanho-fonte" role="status">Fonte: 100%</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container" tabindex="-1">
+    <h1>Cotação e atendimento</h1>
+    <p>Solicite uma cotação ou escolha atendimento se você já é beneficiário.</p>
+
+    <figure class="banner">
+      <img id="banner-atendimento" src="img/recepcao-clinica.jpg" width="1440" height="960" alt="Uma recepcionista escuta uma mulher do outro lado do balcão da clínica.">
+      <button type="button" id="btn-filtro-imagem" aria-controls="banner-atendimento" aria-pressed="false">Preto e branco</button>
+      <figcaption>Atendimento na recepção</figcaption>
+    </figure>
+
+    <section id="solicitacao">
+      <h2 id="titulo-formulario">Formulário de solicitação</h2>
+      <p>Esta é uma simulação. Use dados fictícios. Os campos marcados com * são obrigatórios.</p>
+      <form id="form-contato" aria-labelledby="titulo-formulario">
+        <fieldset>
+          <legend>Tipo de solicitação *</legend>
+          <label for="tipo-cotacao">
+            <input id="tipo-cotacao" type="radio" name="tipo" value="cotacao" required aria-describedby="tipo-erro">
+            Cotação
+          </label>
+          <label for="tipo-atendimento">
+            <input id="tipo-atendimento" type="radio" name="tipo" value="atendimento" required aria-describedby="tipo-erro">
+            Atendimento ao beneficiário
+          </label>
+          <p id="tipo-erro" class="erro" hidden></p>
+        </fieldset>
+
+        <label for="nome">Nome completo *</label>
+        <input id="nome" name="nome" placeholder="Ex.: Ana Silva" type="text" autocomplete="name" minlength="3" maxlength="100" required aria-describedby="nome-erro">
+        <p id="nome-erro" class="erro" hidden></p>
+
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" placeholder="Ex.: ana@example.com" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-erro">
+        <p id="email-erro" class="erro" hidden></p>
+
+        <label for="telefone">Telefone com DDD *</label>
+        <input id="telefone" name="telefone" placeholder="Ex.: 51912345678" type="tel" autocomplete="tel-national" inputmode="tel" pattern="[0-9]{10,11}" maxlength="11" required aria-describedby="telefone-dica telefone-erro">
+        <p id="telefone-dica" class="dica">Digite de 10 a 11 números, incluindo o DDD.</p>
+        <p id="telefone-erro" class="erro" hidden></p>
+
+        <label for="plano">Modalidade de interesse</label>
+        <select id="plano" name="plano">
+          <option value="">Selecione uma opção</option>
+          <option value="individual">Individual</option>
+          <option value="familiar">Familiar</option>
+          <option value="empresarial">Empresarial</option>
+        </select>
+
+        <label for="mensagem">Mensagem *</label>
+        <textarea id="mensagem" name="mensagem" placeholder="Ex.: Quero saber mais sobre o plano familiar." rows="4" minlength="10" maxlength="800" required aria-describedby="mensagem-dica mensagem-erro"></textarea>
+        <p id="mensagem-dica" class="dica">Escreva pelo menos 10 caracteres. Evite informar dados de saúde.</p>
+        <p id="mensagem-erro" class="erro" hidden></p>
+
+        <button id="enviar" class="botao" type="submit" disabled>Simular envio</button>
+        <p id="resultado-formulario" role="status"></p>
+        <noscript><p>Ative o JavaScript para usar a simulação.</p></noscript>
+      </form>
+    </section>
+
+    <section id="canais">
+      <h2>Canais de atendimento</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Central do beneficiário</h3>
+          <p>Use a opção de atendimento no formulário para simular uma dúvida sobre o seu plano.</p>
+        </article>
+        <article class="cartao">
+          <h3>Ouvidoria</h3>
+          <p>Em uma operadora, a ouvidoria revisa solicitações que já passaram pela central de atendimento.</p>
+        </article>
+        <article class="cartao">
+          <h3>Emergência médica</h3>
+          <p>Em caso de emergência no Brasil, ligue para o SAMU.</p>
+          <a href="tel:192">Ligar para o SAMU 192</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="ano-atual"></span> Ponte Saúde. Operadora fictícia para fins educacionais.</p>
+      <nav aria-label="Canais no rodapé">
+        <a href="contato.html#canais">Atendimento e ouvidoria</a>
+        <a href="tel:192">SAMU 192</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

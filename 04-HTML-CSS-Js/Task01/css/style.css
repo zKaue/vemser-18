@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  --fundo: #f4f7f5;
+  --superficie: #fff;
+  --faixa: #e5efeb;
+  --texto: #102e2c;
+  --texto-secundario: #425c57;
+  --principal: #096252;
+  --sobre-principal: #fff;
+  --borda: #55746b;
+  --foco: #952c72;
+  --erro: #942b26;
+}
+
+body.alto-contraste {
+  color-scheme: dark;
+  --fundo: #171717;
+  --superficie: #101010;
+  --faixa: #212121;
+  --texto: #fff;
+  --texto-secundario: #eee;
+  --principal: #fff29c;
+  --sobre-principal: #101010;
+  --borda: #bdbdbd;
+  --foco: #84edff;
+  --erro: #ffaaa6;
+}
+
+/* Estrutura comum das três páginas */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 1rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+main { flex: 1; }
+section { margin-top: 2rem; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 2.35rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.2rem; }
+p { max-width: 65ch; margin: 0 auto 1rem; }
+a { color: var(--principal); text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+
+.container {
+  width: min(92%, 58rem);
+  margin-inline: auto;
+  padding-block: 1.25rem;
+  text-align: center;
+}
+
+header, footer { background: var(--superficie); }
+header { border-bottom: 1px solid var(--borda); }
+footer { border-top: 1px solid var(--borda); }
+
+nav, nav ul, .barra-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+}
+
+header > .container { padding-block: .8rem; }
+
+.menu-principal {
+  justify-content: space-between;
+  gap: .5rem 1.25rem;
+}
+
+.menu-principal ul { gap: .25rem; }
+.menu-principal li a {
+  color: var(--texto);
+  padding-inline: .7rem;
+  border-radius: .35rem;
+  text-decoration: none;
+}
+
+.menu-principal li a:hover,
+.menu-principal li a[aria-current="page"] {
+  background: var(--faixa);
+  text-decoration: underline;
+}
+nav ul { margin: 0; padding: 0; list-style: none; }
+nav a, .cartao a, .logo {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  gap: .5rem;
+}
+
+.logo {
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+[aria-current="page"] { font-weight: 700; text-decoration-thickness: .15em; }
+.faixa-acessibilidade { background: var(--faixa); }
+.barra-acessibilidade {
+  justify-content: flex-end;
+  gap: .35rem .5rem;
+  padding-block: .4rem;
+}
+
+@media (max-width: 36rem) {
+  .menu-principal ul, .barra-acessibilidade { justify-content: flex-start; }
+}
+#tamanho-fonte, .dica { font-size: .9rem; color: var(--texto-secundario); }
+
+/* O primeiro link aparece quando recebe foco pelo teclado. */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.skip-link {
+  position: absolute;
+  transform: translateY(-150%);
+  z-index: 1;
+  padding: .6rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--superficie);
+}
+.skip-link:focus { top: .5rem; left: .5rem; transform: none; }
+
+button, input, select, textarea { font: inherit; }
+
+button, .botao {
+  display: inline-block;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: .45rem .75rem;
+  border: 1px solid var(--principal);
+  border-radius: .4rem;
+  background: var(--superficie);
+  color: var(--principal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao, button[aria-pressed="true"] {
+  background: var(--principal);
+  color: var(--sobre-principal);
+  text-decoration: none;
+}
+
+button:hover, .botao:hover { text-decoration: underline; }
+button:disabled, button[aria-disabled="true"] { cursor: default; }
+
+/* Banner, cartões e tabela */
+.banner, .cartao, form {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: .6rem;
+  padding: 1rem;
+}
+
+.banner { max-width: 44rem; margin: 1.5rem auto 0; }
+.banner img { width: 100%; border-radius: .35rem; }
+.banner button { margin-top: .5rem; }
+
+/* A legenda fica disponível para leitores de tela. */
+.banner figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.preto-e-branco { filter: grayscale(1); }
+
+.cartoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cartao { flex: 1 1 15rem; min-width: 0; }
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--superficie);
+}
+
+caption { font-weight: 700; padding-bottom: .5rem; text-align: left; }
+th, td { border: 1px solid var(--borda); padding: .5rem; text-align: left; vertical-align: top; }
+thead { background: var(--principal); color: var(--sobre-principal); }
+th:last-child, td:last-child { width: 25%; }
+
+/* Formulário em uma coluna, com validações declaradas no HTML. */
+form { max-width: 42rem; margin-inline: auto; text-align: left; }
+label, legend { font-weight: 700; }
+label { display: block; margin: .85rem 0 .25rem; }
+
+fieldset { min-width: 0; margin: 0; padding: .35rem .75rem .6rem; border: 1px solid var(--borda); }
+fieldset label {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+input[type="radio"] { flex: none; margin: 0; accent-color: var(--principal); }
+
+input:not([type="radio"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: .35rem;
+}
+
+textarea { resize: vertical; }
+.dica, .erro { margin: .3rem 0 0; }
+.erro { color: var(--erro); }
+[aria-invalid="true"]:not([type="radio"]) { border-color: var(--erro); }
+
+#enviar { margin-top: 1rem; }
+#resultado-formulario { margin: .5rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

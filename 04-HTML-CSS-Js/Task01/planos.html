@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planos e coberturas | Ponte Saúde</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container">
+      <nav class="menu-principal" aria-label="Menu principal">
+        <a class="logo" href="index.html">
+          <img src="img/logo.svg" width="40" height="40" alt="">
+          Ponte Saúde
+        </a>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="planos.html" aria-current="page">Planos</a></li>
+          <li><a href="contato.html">Atendimento</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="faixa-acessibilidade">
+      <div class="container barra-acessibilidade" role="group" aria-label="Acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+        <span id="tamanho-fonte" role="status">Fonte: 100%</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container" tabindex="-1">
+    <h1>Planos e coberturas</h1>
+    <p>Compare as modalidades da Ponte Saúde e veja quando cada serviço fica disponível após a contratação.</p>
+
+    <figure class="banner">
+      <img id="banner-atendimento" src="img/orientacao-planos.jpg" width="1440" height="960" alt="Uma consultora mostra um folheto de opções de plano de saúde a um casal.">
+      <button type="button" id="btn-filtro-imagem" aria-controls="banner-atendimento" aria-pressed="false">Preto e branco</button>
+      <figcaption>Orientação sobre planos de saúde</figcaption>
+    </figure>
+
+    <section>
+      <h2>Modalidades de plano</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Individual</h3>
+          <p>Para uma pessoa. Inclui consultas, exames e atendimento hospitalar na rede do plano.</p>
+          <a href="contato.html?plano=individual#solicitacao">Cotar plano individual</a>
+        </article>
+        <article class="cartao">
+          <h3>Familiar</h3>
+          <p>Para você e seus dependentes. Inclui consultas, exames e atendimento hospitalar, com opção de cobertura obstétrica.</p>
+          <a href="contato.html?plano=familiar#solicitacao">Cotar plano familiar</a>
+        </article>
+        <article class="cartao">
+          <h3>Empresarial</h3>
+          <p>Para empresas que querem oferecer cobertura ambulatorial e hospitalar à equipe.</p>
+          <a href="contato.html?plano=empresarial#solicitacao">Cotar plano empresarial</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="carencias">
+      <h2>Prazos de carência</h2>
+      <p>Carência é o tempo de espera após contratar o plano para usar um serviço. Os prazos abaixo são exemplos deste projeto.</p>
+      <table>
+        <caption>Exemplos de cobertura e carência por serviço</caption>
+        <thead>
+          <tr>
+            <th scope="col">Serviço</th>
+            <th scope="col">Cobertura</th>
+            <th scope="col">Carência</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Urgência e emergência</th><td>Atendimento inicial</td><td>24 horas</td></tr>
+          <tr><th scope="row">Consultas</th><td>Clínica geral e especialidades da rede</td><td>30 dias</td></tr>
+          <tr><th scope="row">Exames simples</th><td>Exames de rotina na rede</td><td>30 dias</td></tr>
+          <tr><th scope="row">Internações</th><td>Atendimento hospitalar eletivo</td><td>180 dias</td></tr>
+          <tr><th scope="row">Parto a termo</th><td>Quando houver cobertura obstétrica</td><td>300 dias</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="ano-atual"></span> Ponte Saúde. Operadora fictícia para fins educacionais.</p>
+      <nav aria-label="Canais no rodapé">
+        <a href="contato.html#canais">Atendimento e ouvidoria</a>
+        <a href="tel:192">SAMU 192</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
