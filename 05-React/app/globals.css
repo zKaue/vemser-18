@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body { background: #faf9f3; color: #191923; font-family: Arial, sans-serif; }
+::selection { background: #bcaaff; color: #171720; }
+@layer components {
+  .wrap { @apply mx-auto w-[90%] max-w-6xl; }
+  .label { @apply font-mono text-xs font-bold tracking-widest uppercase; }
+  .panel { @apply rounded-2xl border-2 border-current shadow-[4px_4px_0_#191923]; }
+  .title { @apply text-5xl font-black tracking-[-0.06em] sm:text-7xl; }
+  article h2 { @apply mt-9 mb-3 text-2xl font-bold tracking-tight; }
+  article p { @apply text-lg leading-relaxed text-zinc-700; }
+  pre { @apply my-5 overflow-x-auto rounded-xl bg-[#191923] p-5 text-sm leading-7 text-[#a7f3d0]; }
+}
